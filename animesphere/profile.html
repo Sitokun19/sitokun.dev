@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnimeSphere profile</title>
+<meta name="description" content="A fan profile on AnimeSphere.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="AnimeSphere profile">
+<meta property="og:description" content="See this fan's page on AnimeSphere.">
+<meta property="og:type" content="profile">
+<style>
+:root{--accent:#CEF43A;--text:#FFFFFF;--font:'Futura-CondensedExtraBold','Avenir Next Condensed','Arial Narrow',sans-serif;--muted:#9A9A9A;--line:rgba(255,255,255,.14);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#000;color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+#page-bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#191919,#000 62%);background-size:cover;background-position:center}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-family:'Futura-CondensedExtraBold','Avenir Next Condensed','Arial Narrow',sans-serif;font-style:italic;font-weight:900;letter-spacing:.06em;font-size:18px;color:var(--accent);text-decoration:none}
+.topbar-link{font-size:13px;font-weight:700;color:var(--text);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.topbar-link:hover{border-color:var(--accent);color:var(--accent)}
+main{width:100%;max-width:720px;margin:0 auto;padding:22px 16px 48px}
+.box{position:relative;isolation:isolate;border:2px solid var(--border,var(--line));border-radius:var(--radius,16px);padding:20px;margin:0 0 18px}
+.box::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:inherit;background-color:var(--fill,#0E0E0E);background-image:var(--bg-image,none);background-size:cover;background-position:center;opacity:var(--box-opacity,1)}
+.box.glass::before{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.header{text-align:center;padding:26px 20px 22px}
+.avatar{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:2px solid rgba(255,255,255,.25)}
+.avatar-fallback{display:grid;place-items:center;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;line-height:1}
+.name{margin:0;font-family:var(--font);font-size:clamp(30px,8vw,44px);line-height:1.05;color:var(--text);font-weight:900;overflow-wrap:anywhere}
+.name.is-manga{text-transform:uppercase;font-style:italic;letter-spacing:.01em}
+.bio{margin:12px auto 0;max-width:46ch;color:var(--text);opacity:.92;font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.since{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.since a{color:var(--accent)}
+.fav{display:flex;flex-direction:column;gap:2px;margin:14px 0 0}
+.fav-label{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.fav-value{font-size:17px;font-weight:900;font-style:italic;color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:900;font-size:14px;letter-spacing:.03em;text-decoration:none;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,sans-serif;border:2px solid var(--accent);color:var(--accent);background:transparent;cursor:pointer}
+.btn.primary{background:var(--accent);color:#000}
+.btn:hover{filter:brightness(1.08)}
+.section-title{margin:0 0 12px;font-family:var(--font);font-size:20px;font-weight:900;color:var(--accent);letter-spacing:.02em}
+.section-title.is-manga{font-style:italic;text-transform:uppercase}
+.top-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.top-card{display:block;text-decoration:none;color:var(--text);min-width:0}
+.top-holder{position:relative}
+.top-cover{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:#1a1a1a}
+.top-rank{position:absolute;top:6px;left:6px;font-family:'Futura-CondensedExtraBold','Avenir Next Condensed','Arial Narrow',sans-serif;font-style:italic;font-weight:900;font-size:15px;padding:1px 7px;border-radius:4px;background:#000;color:var(--text);border:1px solid rgba(255,255,255,.2)}
+.top-rank.first{background:var(--accent);color:#000;border-color:var(--accent)}
+.top-title{margin:6px 0 0;font-size:12.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.custom-frame{display:block;width:100%;min-height:40px;border:0;background:transparent;overflow:hidden}
+.cta{text-align:center}
+.cta-title{margin:0 0 6px;font-family:var(--font);font-size:22px;font-weight:900;color:var(--text)}
+.cta-title.is-manga{font-style:italic;text-transform:uppercase}
+.cta-text{margin:0 auto 4px;max-width:44ch;color:var(--muted);font-size:14.5px}
+.state{text-align:center;padding:36px 22px}
+.state-icon{font-size:34px;line-height:1;margin-bottom:10px}
+.state h1{margin:0 0 8px;font-family:'Futura-CondensedExtraBold','Avenir Next Condensed','Arial Narrow',sans-serif;font-style:italic;font-size:28px;color:var(--text);text-transform:uppercase}
+.state p{margin:0 auto 16px;max-width:40ch;color:var(--muted);font-size:14.5px}
+.spinner{width:28px;height:28px;margin:0 auto 12px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.muted{color:var(--muted)}
+.foot{padding:0 16px 28px;text-align:center;font-size:12px;color:#6e6e6e}
+.foot a{color:#9a9a9a}
+@media (max-width:420px){.box{padding:16px;border-radius:14px}.header{padding:22px 14px 18px}.btn{padding:10px 14px;font-size:13px}.name{font-size:30px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="page-bg" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="https://sitokun.dev/">ANIMESPHERE</a>
+  <a class="topbar-link" href="https://apps.apple.com/app/id6842573058" target="_blank" rel="noopener">Get the app</a>
+</header>
+<main id="main"></main>
+<footer class="foot">AnimeSphere — anime release calendar &amp; fan community · <a href="https://sitokun.dev/">sitokun.dev</a></footer>
+<script>
+(function () {
+  "use strict";
+  var API = "https://njourzesgsaeratsumsh.supabase.co/functions/v1/site/profile";
+  var APP_STORE = "https://apps.apple.com/app/id6842573058";
+  var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  var LIBRARY_CSS = "@keyframes as-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}\n@keyframes as-spin{to{transform:rotate(360deg)}}\n@keyframes as-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}\n@keyframes as-glow{0%,100%{box-shadow:0 0 6px var(--accent)}50%{box-shadow:0 0 18px var(--accent),0 0 36px var(--accent)}}\n@keyframes as-text-glow{0%,100%{text-shadow:0 0 4px var(--accent)}50%{text-shadow:0 0 14px var(--accent),0 0 28px var(--accent)}}\n@keyframes as-bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}50%{transform:translateY(0)}65%{transform:translateY(-6px)}}\n@keyframes as-wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}\n@keyframes as-rainbow{to{background-position:200% center}}\n@keyframes as-hue{to{filter:hue-rotate(360deg)}}\n@keyframes as-fade-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n@keyframes as-orbit{from{transform:rotate(0deg) translateX(var(--orbit,105px)) rotate(0deg)}to{transform:rotate(360deg) translateX(var(--orbit,105px)) rotate(-360deg)}}\n@keyframes as-twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}\n@keyframes as-fall{from{transform:translateY(-30px) rotate(0)}to{transform:translateY(var(--fall,420px)) rotate(360deg)}}\n@keyframes as-shine{from{background-position:-150% 0}to{background-position:250% 0}}\n@keyframes as-typing{from{width:0}}\n@keyframes as-caret{50%{border-color:transparent}}\n@keyframes as-scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}\n.as-float{animation:as-float 3s ease-in-out infinite}\n.as-spin{animation:as-spin 8s linear infinite}\n.as-pulse{animation:as-pulse 2s ease-in-out infinite}\n.as-glow{animation:as-glow 2.4s ease-in-out infinite}\n.as-text-glow{animation:as-text-glow 2.4s ease-in-out infinite}\n.as-bounce{animation:as-bounce 2s ease infinite}\n.as-wiggle{animation:as-wiggle 1.4s ease-in-out infinite}\n.as-hue{animation:as-hue 6s linear infinite}\n.as-fade-in{animation:as-fade-in .9s ease-out both}\n.as-delay-1{animation-delay:.25s}.as-delay-2{animation-delay:.5s}.as-delay-3{animation-delay:.75s}\n.as-slow{animation-duration:7s}\n.as-rainbow{background:linear-gradient(90deg,#ff4fd8,#ffb800,#cef43a,#38e1ff,#8b5cff,#ff4fd8);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:as-rainbow 4s linear infinite}\n.as-cover{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block}\n.as-row{display:flex;gap:10px;justify-content:center;align-items:flex-end;flex-wrap:wrap}\n.as-row>*{flex:1 1 0;min-width:0;max-width:120px}\n.as-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px}\n.as-card{background:rgba(0,0,0,.55);border:2px solid var(--accent);border-radius:12px;padding:12px;margin:10px 0}\n.as-title{font-family:var(--font);color:var(--accent);margin:0 0 6px}\n.as-center{text-align:center}\n.as-frame{position:relative;padding:4px;border-radius:12px;overflow:hidden;isolation:isolate;display:block}\n.as-frame::before{content:\"\";position:absolute;inset:-60%;background:conic-gradient(var(--accent),#ff4fd8,#38e1ff,var(--accent));animation:as-spin 4s linear infinite;z-index:-1}\n.as-frame>img{display:block;border-radius:9px;width:100%}\n.as-glass{background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:12px 14px}\n.as-glass-light{background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:12px 14px}\n.as-holo{position:relative;overflow:hidden;display:block}\n.as-holo::after{content:\"\";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);background-size:250% 100%;animation:as-shine 3.2s ease-in-out infinite;pointer-events:none}\n.as-orbit{position:relative;width:250px;height:250px;margin:18px auto}\n.as-orbit>.as-sun{position:absolute;left:50%;top:50%;width:100px;transform:translate(-50%,-50%)}\n.as-orbit>.as-moon{position:absolute;left:50%;top:50%;width:62px;margin:-46px 0 0 -31px;animation:as-orbit 12s linear infinite}\n.as-orbit>.as-moon.as-half{animation-delay:-6s}\n.as-sparkle{position:absolute;color:var(--accent);font-style:normal;animation:as-twinkle 1.8s ease-in-out infinite;pointer-events:none}\n.as-rel{position:relative}\n.as-petals{position:relative;overflow:hidden}\n.as-petals>i{position:absolute;top:-30px;font-style:normal;animation:as-fall 8s linear infinite;pointer-events:none}\n.as-typing{display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid var(--accent);animation:as-typing 3s steps(30,end) both,as-caret .8s step-end infinite}\n.as-ticker{overflow:hidden;white-space:nowrap}\n.as-ticker>span{display:inline-block;animation:as-scroll 12s linear infinite}\n.as-banner{min-height:170px;background-size:cover;background-position:center;border-radius:12px;display:flex;align-items:flex-end;padding:12px}\n@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}";
+  var main = document.getElementById("main");
+  var rawId = (new URLSearchParams(location.search).get("id") || "").trim().toLowerCase();
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  var FONTS = {
+    manga: "'Futura-CondensedExtraBold', 'Avenir Next Condensed', 'Arial Narrow', sans-serif",
+    system: "-apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+    rounded: "ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif",
+    mono: "ui-monospace, Menlo, monospace",
+    serif: "Georgia, serif",
+    marker: "'Marker Felt', sans-serif",
+    chalk: "Chalkduster, sans-serif",
+    typewriter: "'American Typewriter', serif",
+    futura: "Futura, sans-serif",
+    avenir: "'Avenir Next', sans-serif",
+    didot: "Didot, serif",
+    copperplate: "Copperplate, serif",
+    noteworthy: "Noteworthy, sans-serif",
+    snell: "'Snell Roundhand', cursive",
+    papyrus: "Papyrus, fantasy",
+    bradley: "'Bradley Hand', cursive"
+  };
+  var SYMBOLS = {
+    "star.fill": "⭐", "heart.fill": "❤️", "bolt.fill": "⚡", "flame.fill": "🔥",
+    "moon.stars.fill": "🌙", "sparkles": "✨", "crown.fill": "👑", "pawprint.fill": "🐾",
+    "leaf.fill": "🍃", "shield.fill": "🛡️", "hare.fill": "🐇", "cat.fill": "🐱",
+    "bird.fill": "🐦", "fish.fill": "🐟", "tortoise.fill": "🐢", "atom": "⚛️",
+    "wand.and.stars": "🪄", "theatermasks.fill": "🎭"
+  };
+
+  function h(tag, props) {
+    var node = document.createElement(tag);
+    var p = props || {};
+    Object.keys(p).forEach(function (k) {
+      var v = p[k];
+      if (v == null || v === false) return;
+      if (k === "class") node.className = v;
+      else if (k === "text") node.textContent = v;
+      else if (k.indexOf("on") === 0) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v === true ? "" : String(v));
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var arg = arguments[i];
+      var kids = Array.isArray(arg) ? arg : [arg];
+      kids.forEach(function (c) {
+        if (c == null || c === false) return;
+        node.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
+      });
+    }
+    return node;
+  }
+
+  function hexOk(v) { return typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? v : null; }
+  function rgba(hex, a) {
+    var hx = hex.replace("#", "");
+    return "rgba(" + parseInt(hx.slice(0, 2), 16) + "," + parseInt(hx.slice(2, 4), 16) + "," + parseInt(hx.slice(4, 6), 16) + "," + a + ")";
+  }
+  function fontCss(name) { return FONTS[name] || FONTS.manga; }
+  function isManga(name) { return !name || name === "manga"; }
+  function clampNum(v, lo, hi, dflt) { v = Number(v); if (!isFinite(v)) return dflt; return Math.min(hi, Math.max(lo, v)); }
+
+  function resolveBg(bg) {
+    var res = { fill: null, image: "none", opacity: 1, border: null, radius: null, glass: false };
+    if (!bg || typeof bg !== "object") return res;
+    if (bg.kind === "color" && hexOk(bg.color)) {
+      res.fill = bg.color;
+    } else if (bg.kind === "gradient" && Array.isArray(bg.colors)) {
+      var cols = bg.colors.filter(hexOk);
+      if (cols.length >= 2) res.image = "linear-gradient(" + (clampNum(bg.angle, 0, 360, 135) + 90) + "deg, " + cols.join(", ") + ")";
+    } else if (bg.kind === "image" && typeof bg.url === "string" && /^https:\/\//.test(bg.url)) {
+      var d = clampNum(bg.dim, 0, 0.9, 0.45);
+      res.image = "linear-gradient(rgba(0,0,0," + d + "),rgba(0,0,0," + d + ")), url(\"" + bg.url.replace(/["\\()]/g, "") + "\")";
+    } else if (bg.kind === "effect" && Array.isArray(bg.colors)) {
+      var base = hexOk(bg.colors[0]) || "#0E0E0E";
+      var particle = hexOk(bg.colors[1]) || "#FFFFFF";
+      res.fill = base;
+      res.image = "radial-gradient(circle at 18% 22%, " + rgba(particle, .38) + " 0 2px, transparent 3px),"
+        + "radial-gradient(circle at 72% 38%, " + rgba(particle, .3) + " 0 1.5px, transparent 2.5px),"
+        + "radial-gradient(circle at 42% 78%, " + rgba(particle, .32) + " 0 2px, transparent 3px),"
+        + "radial-gradient(ellipse at 50% 0%, " + rgba(particle, .16) + ", transparent 62%)";
+    }
+    if (hexOk(bg.border)) res.border = bg.border;
+    if (typeof bg.radius === "number" && isFinite(bg.radius)) res.radius = clampNum(bg.radius, 0, 40, 16);
+    if (typeof bg.opacity === "number" && isFinite(bg.opacity)) res.opacity = clampNum(bg.opacity, 0, 1, 1);
+    if (bg.glass === true) res.glass = true;
+    return res;
+  }
+
+  function applyBox(node, bg, fallbackFill) {
+    var r = resolveBg(bg);
+    node.style.setProperty("--fill", r.fill || fallbackFill || "#0E0E0E");
+    node.style.setProperty("--bg-image", r.image);
+    if (r.border) node.style.setProperty("--border", r.border);
+    if (r.radius != null) node.style.setProperty("--radius", r.radius + "px");
+    node.style.setProperty("--box-opacity", String(r.opacity));
+    if (r.glass) node.classList.add("glass");
+  }
+
+  function applyPageBg(bg) {
+    var el = document.getElementById("page-bg");
+    var r = resolveBg(bg);
+    if (r.fill) el.style.backgroundColor = r.fill;
+    if (r.image !== "none") el.style.backgroundImage = r.image;
+    el.style.opacity = String(r.opacity);
+  }
+
+  function setMeta(name, content, isProp) {
+    var sel = (isProp ? 'meta[property="' : 'meta[name="') + name + '"]';
+    var tag = document.querySelector(sel);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute(isProp ? "property" : "name", name);
+      document.head.appendChild(tag);
+    }
+    tag.setAttribute("content", content);
+  }
+
+  function pageDocument(html, accent, text, font) {
+    var csp = "default-src 'none'; style-src 'unsafe-inline'; img-src https://s4.anilist.co https://njourzesgsaeratsumsh.supabase.co/storage/v1/object/public/profile-images/; font-src 'none'; connect-src 'none'; media-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'";
+    return '<!doctype html><html><head><meta charset="utf-8">'
+      + '<meta http-equiv="Content-Security-Policy" content="' + csp + '">'
+      + '<meta name="viewport" content="width=device-width,initial-scale=1">'
+      + '<style>'
+      + ':root{color-scheme:dark;--accent:' + accent + ';--text:' + text + ';--font:' + font + '}'
+      + 'html,body{margin:0;padding:0;background:transparent;color:var(--text);font-family:-apple-system,system-ui,sans-serif;font-size:15px;word-wrap:break-word;overflow-x:hidden}'
+      + 'h1,h2,h3{font-family:var(--font)}'
+      + 'img{max-width:100%;height:auto}'
+      + 'img[src=""]{display:none}'
+      + '*{max-width:100%;box-sizing:border-box}'
+      + '#as-root{display:flow-root;padding:2px}'
+      + LIBRARY_CSS
+      + '</style></head><body><div id="as-root">' + html + '</div></body></html>';
+  }
+
+  function fitFrame(frame) {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.documentElement) return;
+      var body = doc.body;
+      var height = Math.max(40, doc.documentElement.scrollHeight, body ? body.scrollHeight : 0, body ? body.offsetHeight : 0);
+      frame.style.height = height + "px";
+    } catch (e) {}
+  }
+
+  function wireFrame(frame) {
+    frame.addEventListener("load", function () {
+      fitFrame(frame);
+      setTimeout(function () { fitFrame(frame); }, 300);
+      setTimeout(function () { fitFrame(frame); }, 1200);
+      try {
+        var doc = frame.contentDocument;
+        if (!doc) return;
+        doc.querySelectorAll("img").forEach(function (img) {
+          img.addEventListener("load", function () { fitFrame(frame); });
+          img.addEventListener("error", function () { fitFrame(frame); });
+        });
+        if (window.ResizeObserver && doc.body) new ResizeObserver(function () { fitFrame(frame); }).observe(doc.body);
+      } catch (e) {}
+    });
+    window.addEventListener("resize", function () { fitFrame(frame); });
+  }
+
+  function appButtons(id) {
+    var wrap = h("div", { class: "actions" });
+    if (isIOS) wrap.appendChild(h("a", { class: "btn primary", href: "animesphere://profile?id=" + encodeURIComponent(id), text: "Open in AnimeSphere" }));
+    wrap.appendChild(h("a", { class: "btn" + (isIOS ? "" : " primary"), href: APP_STORE, target: "_blank", rel: "noopener", text: isIOS ? "Get the app" : "Get AnimeSphere" }));
+    return wrap;
+  }
+
+  function render(p) {
+    var st = (p.style && typeof p.style === "object") ? p.style : {};
+    var accent = hexOk(st.accent) || "#CEF43A";
+    var text = hexOk(st.text) || "#FFFFFF";
+    var fontName = typeof st.font === "string" ? st.font : "manga";
+    var iconColor = hexOk(p.iconColorHex) || "#CEF43A";
+    var root = document.documentElement;
+    root.style.setProperty("--accent", accent);
+    root.style.setProperty("--text", text);
+    root.style.setProperty("--font", fontCss(fontName));
+    applyPageBg(st.page);
+
+    var name = String(p.displayName || "Fan");
+    document.title = name + " · AnimeSphere";
+    var description = p.bio || ("See " + name + "'s anime profile on AnimeSphere.");
+    setMeta("description", description);
+    setMeta("og:title", name + " · AnimeSphere", true);
+    setMeta("og:description", description, true);
+
+    var manga = isManga(fontName);
+    var nodes = [];
+
+    var header = h("section", { class: "box header" });
+    applyBox(header, st.header);
+    if (!st.header || st.header.kind === "none") {
+      header.style.setProperty("--bg-image", "radial-gradient(ellipse at 50% 0%, " + rgba(iconColor, .28) + ", transparent 68%)");
+    }
+    if (p.avatarUrl && /^https:\/\//.test(p.avatarUrl)) {
+      header.appendChild(h("img", { class: "avatar", src: p.avatarUrl, alt: name + "'s avatar", width: 96, height: 96, referrerpolicy: "no-referrer" }));
+    } else {
+      var emoji = SYMBOLS[p.iconSymbol] || name.trim().charAt(0).toUpperCase() || "★";
+      var fallback = h("div", { class: "avatar avatar-fallback", "aria-hidden": "true", text: emoji });
+      fallback.style.fontSize = "42px";
+      fallback.style.background = rgba(iconColor, .16);
+      fallback.style.borderColor = iconColor;
+      fallback.style.color = iconColor;
+      fallback.style.boxShadow = "0 0 26px " + rgba(iconColor, .35);
+      header.appendChild(fallback);
+    }
+    header.appendChild(h("h1", { class: "name" + (manga ? " is-manga" : ""), text: name }));
+    if (p.bio) header.appendChild(h("p", { class: "bio", text: p.bio }));
+    var joined = p.createdAt ? new Date(p.createdAt) : null;
+    if (joined && !isNaN(joined.getTime())) {
+      header.appendChild(h("p", { class: "since", text: "Fan since " + joined.toLocaleDateString("en-US", { month: "long", year: "numeric" }) }));
+    }
+    if (p.favoriteAnime) {
+      header.appendChild(h("div", { class: "fav" },
+        h("span", { class: "fav-label", text: "FAVORITE ANIME" }),
+        h("span", { class: "fav-value", text: p.favoriteAnime })));
+    }
+    header.appendChild(appButtons(p.id));
+    nodes.push(header);
+
+    var top = Array.isArray(p.topAnime) ? p.topAnime.slice(0, 3) : [];
+    if (top.length) {
+      var tb = h("section", { class: "box" });
+      applyBox(tb, st.top);
+      tb.appendChild(h("h2", { class: "section-title" + (manga ? " is-manga" : ""), text: "TOP 3 ANIME" }));
+      var grid = h("div", { class: "top-grid" });
+      top.forEach(function (item, i) {
+        var holder = h("div", { class: "top-holder" });
+        if (item.coverUrl) holder.appendChild(h("img", { class: "top-cover", src: item.coverUrl, alt: item.title || "Anime cover", loading: "lazy", referrerpolicy: "no-referrer" }));
+        else holder.appendChild(h("div", { class: "top-cover" }));
+        holder.appendChild(h("span", { class: "top-rank" + (i === 0 ? " first" : ""), text: "#" + (i + 1) }));
+        var cardKids = [holder];
+        if (item.title) cardKids.push(h("p", { class: "top-title", text: item.title }));
+        grid.appendChild(h("a", { class: "top-card", href: "https://anilist.co/anime/" + encodeURIComponent(item.id), target: "_blank", rel: "noopener" }, cardKids));
+      });
+      tb.appendChild(grid);
+      nodes.push(tb);
+    }
+
+    if (p.pageHtml) {
+      var cb = h("section", { class: "box" });
+      applyBox(cb, st.custom);
+      cb.appendChild(h("h2", { class: "section-title" + (manga ? " is-manga" : ""), text: "MY PAGE" }));
+      var frame = h("iframe", { class: "custom-frame", sandbox: "allow-same-origin", allowtransparency: "true", scrolling: "no", title: name + "'s profile page" });
+      frame.srcdoc = pageDocument(p.pageHtml, accent, text, fontCss(fontName));
+      cb.appendChild(frame);
+      nodes.push(cb);
+      wireFrame(frame);
+    }
+
+    var cta = h("section", { class: "box cta" });
+    cta.appendChild(h("p", { class: "cta-title" + (manga ? " is-manga" : ""), text: "Follow " + name + " on AnimeSphere" }));
+    cta.appendChild(h("p", { class: "cta-text", text: "AnimeSphere is the anime release calendar and fan community for iPhone — episode countdowns, live discussions, and custom profile pages like this one." }));
+    cta.appendChild(appButtons(p.id));
+    if (!isIOS) {
+      var open = h("p", { class: "since" });
+      open.appendChild(document.createTextNode("Already have AnimeSphere? "));
+      open.appendChild(h("a", { href: "animesphere://profile?id=" + encodeURIComponent(p.id), text: "Open in the app" }));
+      cta.appendChild(open);
+    }
+    nodes.push(cta);
+
+    main.replaceChildren();
+    nodes.forEach(function (n) { main.appendChild(n); });
+  }
+
+  function stateView(icon, title, body, buttons) {
+    var box = h("section", { class: "box state" });
+    box.appendChild(h("div", { class: "state-icon", text: icon }));
+    box.appendChild(h("h1", { text: title }));
+    box.appendChild(h("p", { text: body }));
+    if (buttons && buttons.length) {
+      var wrap = h("div", { class: "actions" });
+      buttons.forEach(function (b) {
+        if (b.onClick) wrap.appendChild(h("button", { class: "btn" + (b.primary ? " primary" : ""), type: "button", text: b.label, onclick: b.onClick }));
+        else wrap.appendChild(h("a", { class: "btn" + (b.primary ? " primary" : ""), href: b.href, target: b.external ? "_blank" : null, rel: b.external ? "noopener" : null, text: b.label }));
+      });
+      box.appendChild(wrap);
+    }
+    main.replaceChildren(box);
+  }
+
+  function showLoading() {
+    var box = h("section", { class: "box state" });
+    box.appendChild(h("div", { class: "spinner" }));
+    box.appendChild(h("p", { class: "muted", text: "Loading profile…" }));
+    main.replaceChildren(box);
+  }
+
+  function showMissing() {
+    document.title = "Profile link incomplete · AnimeSphere";
+    stateView("🔗", "Profile link incomplete", "This link is missing the fan's profile ID. Ask them to share their profile page again.", [
+      { label: "Get AnimeSphere", href: APP_STORE, external: true, primary: true }
+    ]);
+  }
+
+  function showNotFound() {
+    document.title = "Profile not found · AnimeSphere";
+    stateView("👻", "Profile not found", "This fan's profile isn't available. The account may have been deleted, or the link may be wrong.", [
+      { label: "Get AnimeSphere", href: APP_STORE, external: true, primary: true }
+    ]);
+  }
+
+  function showError() {
+    stateView("📡", "Couldn't load this profile", "Check your connection and try again.", [
+      { label: "Try again", onClick: load, primary: true }
+    ]);
+  }
+
+  function load() {
+    if (!UUID_RE.test(rawId)) { showMissing(); return; }
+    showLoading();
+    fetch(API + "?id=" + encodeURIComponent(rawId), { headers: { Accept: "application/json" } })
+      .then(function (res) {
+        if (res.status === 404) { showNotFound(); return null; }
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) { if (data) render(data); })
+      .catch(function (err) { console.error(err); showError(); });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

@@ -204,7 +204,7 @@ main{width:100%;max-width:720px;margin:0 auto;padding:22px 16px 48px}
       + '<meta http-equiv="Content-Security-Policy" content="' + csp + '">'
       + '<meta name="viewport" content="width=device-width,initial-scale=1">'
       + '<style>'
-      + ':root{--accent:' + accent + ';--text:' + text + ';--font:' + font + '}'
+      + ':root{color-scheme:dark;--accent:' + accent + ';--text:' + text + ';--font:' + font + '}'
       + 'html,body{margin:0;padding:0;background:transparent;color:var(--text);font-family:-apple-system,system-ui,sans-serif;font-size:15px;word-wrap:break-word;overflow-x:hidden}'
       + 'h1,h2,h3{font-family:var(--font)}'
       + 'img{max-width:100%;height:auto}'
@@ -326,7 +326,7 @@ main{width:100%;max-width:720px;margin:0 auto;padding:22px 16px 48px}
       var cb = h("section", { class: "box" });
       applyBox(cb, st.custom);
       cb.appendChild(h("h2", { class: "section-title" + (manga ? " is-manga" : ""), text: "MY PAGE" }));
-      var frame = h("iframe", { class: "custom-frame", sandbox: "allow-same-origin", scrolling: "no", title: name + "'s profile page" });
+      var frame = h("iframe", { class: "custom-frame", sandbox: "allow-same-origin", allowtransparency: "true", scrolling: "no", title: name + "'s profile page" });
       frame.srcdoc = pageDocument(p.pageHtml, accent, text, fontCss(fontName));
       cb.appendChild(frame);
       nodes.push(cb);
