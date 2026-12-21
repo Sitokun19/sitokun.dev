@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["NCF7Z7854F.com.animesphere.app"],
+        "components": [
+          { "/": "/animesphere/profile*", "comment": "AnimeSphere profile pages" }
+        ]
+      }
+    ]
+  }
+}
