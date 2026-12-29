@@ -34,6 +34,22 @@ main{width:100%;max-width:720px;margin:0 auto;padding:22px 16px 48px}
 .badge.admin{background:#FFC83D}
 .badge.mod{background:#4CE0B3}
 .badge.premium{background:#FF6FB5}
+.flair-banner{display:flex;align-items:flex-end;height:78px;margin:0 0 14px;padding:8px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.18);overflow:hidden}
+.flair-banner span{font-family:'Futura-CondensedExtraBold','Avenir Next Condensed','Arial Narrow',sans-serif;font-style:italic;font-weight:900;font-size:13px;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);text-transform:uppercase}
+.banner-sakura{background:linear-gradient(135deg,#FF9BCB,#C2317A 55%,#3A0D28)}
+.banner-grid{background:linear-gradient(#0B0221,#24064A 55%,#041B2D)}
+.banner-ink{background:repeating-linear-gradient(115deg,#000 0 10px,#1c1c1c 10px 20px)}
+.banner-aurora{background:linear-gradient(160deg,#04121F,#0E6B5B 40%,#37D5FF 70%,#3B1D7A)}
+.banner-eclipse{background:radial-gradient(circle at 50% 45%,#FFC83D 0 16%,#3A2A05 22%,#000 68%)}
+.flair-card{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04)}
+.flair-card-art{width:42px;height:56px;border-radius:6px;border:1px solid rgba(0,0,0,.5);flex:none}
+.card-sunrise{background:linear-gradient(#2B1440,#FF5E5B 55%,#FFC46B)}
+.card-torii{background:radial-gradient(circle at 64% 26%,#FFE9C7 0 18%,transparent 19%),linear-gradient(#0A1033,#1D2A5E 60%,#3B1D4E)}
+.card-starfall{background:linear-gradient(135deg,#12052E,#4B1F7A,#130826)}
+.card-legend{background:radial-gradient(circle at 50% 42%,#FFE066 0 20%,#4A3706 24%,#000 70%)}
+.flair-card-text{text-align:left}
+.flair-card-label{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.flair-card-name{font-size:14px;font-weight:900;color:var(--text)}
 .bio{margin:12px auto 0;max-width:46ch;color:var(--text);opacity:.92;font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere}
 .since{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
 .since a{color:var(--accent)}
@@ -282,10 +298,17 @@ main{width:100%;max-width:720px;margin:0 auto;padding:22px 16px 48px}
     if (!st.header || st.header.kind === "none") {
       header.style.setProperty("--bg-image", "radial-gradient(ellipse at 50% 0%, " + rgba(iconColor, .28) + ", transparent 68%)");
     }
+    var BANNER_NAMES = { sakura: "Sakura Breeze", grid: "Neon Grid", ink: "Manga Ink", aurora: "Aurora Drift", eclipse: "Golden Eclipse" };
+    var CARD_NAMES = { sunrise: "First Light", torii: "Moonlit Torii", starfall: "Starfall", legend: "Legend Crest" };
+    var ICON_FALLBACK = { "sun.max.fill": "☀", "moon.fill": "☾", "infinity": "∞" };
+    if (BANNER_NAMES[p.loginBanner]) {
+      header.appendChild(h("div", { class: "flair-banner banner-" + p.loginBanner },
+        h("span", { text: BANNER_NAMES[p.loginBanner] + " · daily login banner" })));
+    }
     if (p.avatarUrl && /^https:\/\//.test(p.avatarUrl)) {
       header.appendChild(h("img", { class: "avatar", src: p.avatarUrl, alt: name + "'s avatar", width: 96, height: 96, referrerpolicy: "no-referrer" }));
     } else {
-      var emoji = SYMBOLS[p.iconSymbol] || name.trim().charAt(0).toUpperCase() || "★";
+      var emoji = SYMBOLS[p.iconSymbol] || ICON_FALLBACK[p.iconSymbol] || name.trim().charAt(0).toUpperCase() || "★";
       var fallback = h("div", { class: "avatar avatar-fallback", "aria-hidden": "true", text: emoji });
       fallback.style.fontSize = "42px";
       fallback.style.background = rgba(iconColor, .16);
@@ -310,6 +333,13 @@ main{width:100%;max-width:720px;margin:0 auto;padding:22px 16px 48px}
       header.appendChild(h("div", { class: "fav" },
         h("span", { class: "fav-label", text: "FAVORITE ANIME" }),
         h("span", { class: "fav-value", text: p.favoriteAnime })));
+    }
+    if (CARD_NAMES[p.loginCard]) {
+      header.appendChild(h("div", { class: "flair-card" },
+        h("div", { class: "flair-card-art card-" + p.loginCard }),
+        h("div", { class: "flair-card-text" },
+          h("div", { class: "flair-card-label", text: "COLLECTOR CARD" }),
+          h("div", { class: "flair-card-name", text: CARD_NAMES[p.loginCard] + " · Day login reward" }))));
     }
     header.appendChild(appButtons(p.id));
     nodes.push(header);
