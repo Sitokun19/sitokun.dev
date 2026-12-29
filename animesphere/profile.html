@@ -29,6 +29,11 @@ main{width:100%;max-width:720px;margin:0 auto;padding:22px 16px 48px}
 .avatar-fallback{display:grid;place-items:center;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;line-height:1}
 .name{margin:0;font-family:var(--font);font-size:clamp(30px,8vw,44px);line-height:1.05;color:var(--text);font-weight:900;overflow-wrap:anywhere}
 .name.is-manga{text-transform:uppercase;font-style:italic;letter-spacing:.01em}
+.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#000;border:1px solid rgba(0,0,0,.55)}
+.badge.admin{background:#FFC83D}
+.badge.mod{background:#4CE0B3}
+.badge.premium{background:#FF6FB5}
 .bio{margin:12px auto 0;max-width:46ch;color:var(--text);opacity:.92;font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere}
 .since{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
 .since a{color:var(--accent)}
@@ -290,6 +295,12 @@ main{width:100%;max-width:720px;margin:0 auto;padding:22px 16px 48px}
       header.appendChild(fallback);
     }
     header.appendChild(h("h1", { class: "name" + (manga ? " is-manga" : ""), text: name }));
+    var badges = p.badges || {};
+    var badgeNodes = [];
+    if (badges.staff === "admin") badgeNodes.push(h("span", { class: "badge admin", text: "★ ADMIN" }));
+    else if (badges.staff === "mod") badgeNodes.push(h("span", { class: "badge mod", text: "◆ MOD" }));
+    if (badges.subscriber === true) badgeNodes.push(h("span", { class: "badge premium", text: "★ PREMIUM" }));
+    if (badgeNodes.length) header.appendChild(h("div", { class: "badges" }, badgeNodes));
     if (p.bio) header.appendChild(h("p", { class: "bio", text: p.bio }));
     var joined = p.createdAt ? new Date(p.createdAt) : null;
     if (joined && !isNaN(joined.getTime())) {
